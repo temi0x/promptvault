@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PromptVault 🗄️
 
-## Getting Started
+**Decentralized Prompt Storage for AI Apps**
 
-First, run the development server:
+PromptVault is a simple web application that allows users to save, retrieve, and share AI prompts (e.g., ChatGPT or Stable Diffusion prompts) securely and permanently using IPFS decentralized storage via Pinata.
 
+## 🌟 Features
+
+### Core Features (MVP)
+- **Prompt Uploader**: Save AI prompts with metadata (model type, tags, author) to IPFS
+- **Prompt Viewer**: Browse and view previously uploaded prompts with full metadata
+- **Prompt Sharing**: Share prompts via CID or IPFS links for decentralized access
+- **Prompt Importer**: Import prompts from IPFS using CID or full IPFS URLs
+- **Local Storage**: IndexedDB storage for quick access to your uploaded prompts
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Navigate to the project directory:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd promptvault
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+   - Copy `.env.local.example` to `.env.local`
+   - Get your Pinata JWT token from [Pinata Dashboard](https://app.pinata.cloud/developers/api-keys)
+   - Add your credentials to `.env.local`:
+   ```
+   PINATA_JWT=your_pinata_jwt_token
+   NEXT_PUBLIC_GATEWAY_URL=your_gateway_domain  # optional
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Start the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+5. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-To learn more about Next.js, take a look at the following resources:
+## 📊 Sample Prompt Data Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```json
+{
+  "id": "uuid-generated-id",
+  "title": "Summarize Legal Documents",
+  "prompt": "Summarize the following legal document into bullet points...",
+  "model": "gpt-4",
+  "tags": ["legal", "summarization"],
+  "author": "Your Name",
+  "timestamp": "2025-08-08T10:30:00Z",
+  "cid": "bafybeih..." // Added after upload
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔄 How It Works
 
-## Deploy on Vercel
+1. **Upload**: Write your prompt with metadata → Upload to IPFS via Pinata API → Get permanent CID
+2. **Store**: CID stored locally in IndexedDB for quick access
+3. **Share**: Share the CID or full IPFS URL with others
+4. **Import**: Others can import your prompt using the CID
+5. **Retrieve**: Access prompts anytime via IPFS network
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🎯 Use Cases
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **AI Developers**: Store and share prompt templates
+- **Content Creators**: Archive successful prompts for different AI models
+- **Teams**: Collaborate on prompt engineering with decentralized sharing
+- **Researchers**: Build permanent, citable prompt datasets
+
+## 🌐 IPFS Integration
+
+This project showcases IPFS capabilities for:
+- **Permanent Storage**: Your prompts are stored on the decentralized web
+- **Global Access**: Access from anywhere via IPFS gateways
+- **Censorship Resistance**: No single point of failure
+- **AI + Data Infrastructure**: Supporting the AI development ecosystem
+
+## 🏗️ Architecture
+
+### Client-Side
+- React components for UI interactions
+- Local IndexedDB storage for quick access
+- Fetch API calls to Next.js API routes
+
+### Server-Side API Routes
+- `/api/prompts/upload` - Upload prompts to Pinata
+- `/api/prompts/list` - List uploaded prompts
+- `/api/prompts/test` - Test Pinata connection
+
+### IPFS Storage
+- Prompts stored as JSON on IPFS
+- Metadata includes author, model, tags, timestamp
+- Accessible via Pinata gateway or any IPFS gateway
+
+## 📝 Scripts
+
+```bash
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run ESLint
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🙏 Acknowledgments
+
+- [Pinata](https://pinata.cloud/) for IPFS pinning service
+- [IPFS](https://ipfs.io/) for decentralized storage
+- [Next.js](https://nextjs.org/) for the React framework
+- [TailwindCSS](https://tailwindcss.com/) for styling
